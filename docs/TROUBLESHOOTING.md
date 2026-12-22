@@ -21,6 +21,19 @@ Open your Worker origin followed by `/health`. Wait at least one minute after ch
 | No monitoring results | Confirm logging is enabled and includes domain names. Check the selected profile, monitor mode and latest batch time. |
 | DNS behavior did not change | Verify the correct profile is being used on the device. Check allow rules, other deny rules, DNS cache and existing connections. |
 | An operation failed | Check profile role, exact input, account API limits and the current value in NextDNS. Verify the previous action before retrying. |
+## Monitoring troubleshooting checklist
+
+If monitoring results are missing or unexpected, work through this checklist:
+
+- [ ] **Profile selection:** Confirm that the intended NextDNS profile is selected. Make sure the profile ID belongs to the expected account and environment.
+- [ ] **Logging:** Check that DNS logging is enabled for the selected profile and that domain names are included in the available logs.
+- [ ] **Time range:** Confirm that the selected time range includes the period when the activity occurred. Try a wider time range if results are missing.
+- [ ] **Cached lookups:** Remember that cached DNS responses may not create a new lookup. Compare results after allowing time for fresh DNS requests.
+- [ ] **Device DNS settings:** Verify that the device uses the intended NextDNS configuration. Check for VPNs, private DNS settings, browsers with secure DNS, or other DNS services that may bypass it.
+
+**Fictional example:** A device using the `Home-Test` profile may show no recent results if its browser is configured to use a different DNS provider. Check the browser's DNS settings before changing the profile.
+
+Never include API keys, credentials, personal information or real user logs when reporting a troubleshooting issue.
 
 The health endpoint performs read-only checks and caches a summary. The scheduler is responsible for webhook registration. Only the owner can trigger management actions. The status page never needs your token in its URL.
 
