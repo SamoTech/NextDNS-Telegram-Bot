@@ -20,6 +20,14 @@ The button opens Cloudflare’s setup wizard for **your own copy**. No local bui
 
 Prefer the command line? Follow the [manual installation](#installation) below.
 
+## Try a reversible change
+
+![Illustrated workflow in a test profile, from reviewing a sample hostname to removing the rule](docs/quick-tour.svg)
+
+Use a disposable profile and a device you control. Visit `example.org`, then look for that exact hostname under **Logs**. Check the profile and the hostname before confirming. If the query is missing, verify your device uses the test profile and check its logging settings. DNS caching can delay a new query.
+
+To undo the change, open **Lists and services → Denylist**, select the test hostname, choose **Remove** and confirm. Reopen the list to check that the rule is gone. [Read the full walkthrough](docs/GUIDE.md#logs-and-quick-block).
+
 ## What you can do
 
 | Goal | Open in Telegram |
@@ -137,6 +145,13 @@ flowchart TD
 
 The Worker checks Telegram's webhook secret and the sender and private chat IDs. The Durable Object holds menu state, confirmation windows, duplicate update IDs and monitoring data. The scheduled job registers the webhook and rotates through the profiles. The same NextDNS account key authorizes all API calls.
 
+## Project updates and contributions
+
+- **Available now** · Cloudflare deployment, owner-only controls, quick blocking from query logs and opt-in filtering.
+- **Planned** · More examples of safe rollback and setup troubleshooting. [Roadmap and change notes](docs/PROJECT.md).
+- **Help improve the guide** · Try the test-profile walkthrough and report unclear steps. Omit account identifiers, keys, screenshots of real logs and private hostnames.
+- **Support maintenance** · [Sponsor SamoTech](https://github.com/sponsors/SamoTech) to help fund compatibility checks and documentation. Public credit is opt-in.
+
 ## Further reading
 
 - [Complete controls, examples, limits and rollback](docs/GUIDE.md)
@@ -145,3 +160,4 @@ The Worker checks Telegram's webhook secret and the sender and private chat IDs.
 - [Contributor guide](CONTRIBUTING.md)
 
 This project is independent of NextDNS, Telegram and Cloudflare. It is distributed under the [MIT License](LICENSE).
+
