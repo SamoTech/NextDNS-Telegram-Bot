@@ -13,9 +13,9 @@ This is an independent, self-hosted project. Each installation uses one Telegram
 The button opens Cloudflare’s setup wizard for **your own copy**. No local build is required. You still need your own credentials and must confirm deployment.
 
 1. Prepare a **new** [Telegram bot](https://t.me/BotFather), your [numeric Telegram user ID](#2-create-your-telegram-bot-and-identify-your-account) and a [NextDNS API key](https://my.nextdns.io/account). Reusing a live bot token can interfere with its webhook.
-2. Click **Deploy to Cloudflare** above. Sign in, connect your own Git account, and choose a **new repository and Worker name**. Keep the Durable Object binding and cron trigger.
+2. Click **Deploy to Cloudflare** above. Sign in, connect your own Git account, and choose a **new repository and Worker name**. For a personal deployment, check **Create private Git repository** and turn off **Enable Preview builds**. Keep the Durable Object binding and cron trigger.
 3. Enter `BOT_TOKEN`, `OWNER_ID`, `NEXTDNS_API_KEY` and `PUBLIC_URL` as secrets. Use the new Worker origin for `PUBLIC_URL`, for example `https://my-bot.my-subdomain.workers.dev`, without a trailing slash. If the final address is unknown, use `pending` for now. The bot stays inactive until you replace it.
-4. Select **Create and deploy**. Once deployment finishes, check the actual workers.dev address. If needed, [update the production secrets](#5-configure-production-secrets) and deploy the change. Never put credentials in Git or build variables.
+4. Select **Deploy**. Once deployment finishes, check the actual workers.dev address. If needed, [update the production secrets](#5-configure-production-secrets) and deploy the change. Never put credentials in Git or build variables.
 5. [Verify the connection](#6-check-the-connection), then send `/start` to your new bot in a private chat.
 
 Prefer the command line? Follow the [manual installation](#installation) below.
