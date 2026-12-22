@@ -5,9 +5,27 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test",
     "check": "node --check worker.js && node --check panel.js && node --test"
+  },
+  "cloudflare": {
+    "bindings": {
+      "BOT_TOKEN": {
+        "description": "Token for a **new, dedicated bot** from [BotFather](https://t.me/BotFather). Never reuse a live bot token."
+      },
+      "OWNER_ID": {
+        "description": "Your numeric Telegram user ID, not a username or bot ID. See the [owner ID guide](https://github.com/SamoTech/NextDNS-Telegram-Bot#2-create-your-telegram-bot-and-identify-your-account)."
+      },
+      "NEXTDNS_API_KEY": {
+        "description": "Your [NextDNS account API key](https://my.nextdns.io/account), not a profile ID."
+      },
+      "PUBLIC_URL": {
+        "description": "Use your new Worker origin, e.g. https://my-bot.my-subdomain.workers.dev with no trailing slash. Verify it against the deployed URL."
+      }
+    }
   }
 }
