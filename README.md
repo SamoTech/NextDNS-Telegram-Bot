@@ -4,6 +4,8 @@
 
 **Manage your NextDNS profiles from a private Telegram chat.** Review recent queries, block a hostname, check which devices made requests, or receive a daily monitoring summary. An English inline keyboard guides each action.
 
+**[Watch the 18-second quick tour](https://raw.githubusercontent.com/SamoTech/NextDNS-Telegram-Bot/main/docs/NextDNS-Quick-Tour.mp4)** · See how to review a query, block a test hostname and undo the change. Silent MP4 with sample data.
+
 [Installation](#installation) · [User guide](docs/GUIDE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 
 This is an independent, self-hosted project. Each installation uses one Telegram owner, one dedicated bot, one NextDNS account and its accessible profiles. There is no shared bot, hosted account or central database. Never send your keys to the maintainer.
